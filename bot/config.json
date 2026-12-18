@@ -1,0 +1,40 @@
+{
+  "business": "Imprenta Demo",
+  "handoff_keywords": ["asesor", "humano", "persona", "hablar con alguien"],
+  "cancel_keywords": ["cancelar", "salir"],
+  "messages": {
+    "fallback": "No entendí tu mensaje. Puedes preguntar por horario, ubicación, precios o escribir \"cotizar\". Si prefieres, escribe \"asesor\".",
+    "handoff": "Te paso con un asesor. En breve te responde una persona.",
+    "cancelled": "Listo, cancelé la cotización. ¿Te ayudo con algo más?",
+    "invalid_number": "Necesito un número entero mayor que cero. Por ejemplo: 100"
+  },
+  "faq": [
+    {
+      "keywords": ["horario", "hora", "abren", "cierran", "abierto"],
+      "answer": "Atendemos de lunes a viernes de 8:00 a 17:00 y sábados de 8:00 a 12:00."
+    },
+    {
+      "keywords": ["ubicacion", "direccion", "donde", "quedan"],
+      "answer": "Estamos en la Av. Principal, local 3. Escribe \"asesor\" si necesitas indicaciones."
+    },
+    {
+      "keywords": ["precio", "precios", "costo", "cuanto"],
+      "answer": "El precio depende del producto y la cantidad. Escribe \"cotizar\" y te armo una cotización en un minuto."
+    },
+    {
+      "keywords": ["pago", "pagar", "transferencia", "pago movil"],
+      "answer": "Aceptamos transferencia, pago móvil y efectivo."
+    }
+  ],
+  "flows": {
+    "cotizacion": {
+      "triggers": ["cotizar", "cotizacion", "presupuesto"],
+      "steps": [
+        {"key": "producto", "question": "¿Qué producto necesitas? (tarjetas, volantes, pendón, etiquetas...)"},
+        {"key": "cantidad", "question": "¿Cuántas unidades?", "type": "number"},
+        {"key": "nombre", "question": "¿A nombre de quién hago la cotización?"}
+      ],
+      "done": "Gracias, {nombre}. Registré tu pedido de {cantidad} x {producto}. Un asesor te envía el precio final por este chat."
+    }
+  }
+}
